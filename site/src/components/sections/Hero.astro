@@ -1,0 +1,40 @@
+---
+import Signal from '../Signal.astro'
+import Btn from '../Btn.astro'
+import { ME } from '../../data/me'
+---
+<section id="top" data-top class="bg-ink text-paper">
+  <div class="wrap relative flex min-h-[calc(100svh-4rem)] flex-col justify-between pb-8 pt-10 md:pt-16">
+    <div class="page-in flex items-center justify-between">
+      <span class="label flex items-center gap-3 text-steel"><Signal /> Available for opportunities</span>
+      <span class="label hidden text-steel md:block">B.Tech · Information Technology</span>
+    </div>
+    <div class="page-in py-16" style="animation-delay: 100ms">
+      <p class="dot-label mb-6 text-steel">{ME.name} — Portfolio</p>
+      <h1 class="max-w-[16ch] font-display text-[44px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-[104px]">
+        Building at the intersection of technology and <span class="text-steel">intelligence</span><span class="text-signal">.</span>
+      </h1>
+    </div>
+    <div class="page-in" style="animation-delay: 220ms">
+      <div class="grid12 border-t border-graphite pt-6">
+        <p class="col-span-4 max-w-md text-lg text-paper/80 md:col-span-5">An aspiring engineer exploring artificial intelligence, security and meaningful software.</p>
+        <dl class="col-span-4 mt-8 grid grid-cols-2 gap-6 md:col-span-5 md:col-start-8 md:mt-0">
+          <div>
+            <dt class="label text-steel">Interests</dt>
+            <dd class="mt-2 text-sm">Artificial Intelligence<br />AI Security</dd>
+          </div>
+          <div>
+            <dt class="label text-steel">Focus</dt>
+            <dd class="mt-2 text-sm">Software Engineering<br />Useful technology</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="mt-10 flex items-center justify-between">
+        <div class="flex gap-3"><Btn href="/work">Selected work</Btn><span class="hidden sm:block"><Btn href="/contact" variant="lineDark">Contact</Btn></span></div>
+        <a href="#work" class="label flex items-center gap-3 text-steel transition-colors duration-200 hover:text-paper" aria-label="Scroll to selected work">
+          Scroll <span class="block h-8 w-px bg-steel"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

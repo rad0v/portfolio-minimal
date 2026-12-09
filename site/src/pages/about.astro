@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'
+import PageTitle from '../components/PageTitle.astro'
+import Reveal from '../components/Reveal.astro'
+import { EDUCATION, INTERESTS, SKILLS, ACHIEVEMENTS, LEARNING, PROFESSIONAL } from '../data/about'
+const blocks = ['Education', 'Technical interests', 'Skills & tools', 'Achievements & certifications', 'Current learning', 'Professional interests']
+---
+<Base title="About" description="B.Tech Information Technology student and red team intern interested in building technology that is useful, intelligent and secure.">
+  <PageTitle n="02" title="About" intro="Brief, structured, and subject to change as I learn." />
+  <section class="bg-paper pb-24">
+    <div class="wrap">
+      <Reveal class="grid12 border-t border-ink pt-6">
+        <p class="col-span-4 font-display text-3xl leading-tight tracking-tight md:col-span-9 md:text-5xl">I am a B.Tech Information Technology student and aspiring engineer, interested in building technology that is useful, intelligent and secure.</p>
+      </Reveal>
+      <div class="mt-20">
+        {blocks.map((k, i) => (
+          <Reveal class="grid12 border-t border-ink py-8">
+            <h2 class="label col-span-4 mb-4 md:col-span-4 md:mb-0"><span class="text-signal">0{i + 1}</span> &nbsp;{k}</h2>
+            <div class="col-span-4 md:col-span-7 md:col-start-6">
+              {i === 0 && <div class="space-y-6">{EDUCATION.map((e) => <div><p class="font-display text-2xl">{e.title}</p><p class="label mt-2 text-steel">{e.detail}</p></div>)}</div>}
+              {i === 1 && <ul class="space-y-2 text-lg">{INTERESTS.map((x) => <li class="flex items-center gap-3"><span class="size-1.5 bg-ink"></span>{x}</li>)}</ul>}
+              {i === 2 && <dl class="space-y-6">{SKILLS.map(([g, items]) => <div><dt class="label text-steel">{g}</dt><dd class="mt-2"><ul class="flex flex-wrap gap-2">{items.map((t) => <li class="label border border-ink px-3 py-1.5">{t}</li>)}</ul></dd></div>)}</dl>}
+              {i === 3 && <ul class="space-y-3 text-lg">{ACHIEVEMENTS.map(([y, t]) => <li class="flex gap-4"><span class="label mt-1.5 w-10 shrink-0 text-signal">{y}</span>{t}</li>)}</ul>}
+              {i === 4 && <p class="text-lg">{LEARNING}</p>}
+              {i === 5 && <p class="text-lg">{PROFESSIONAL}</p>}
+            </div>
+          </Reveal>
+        ))}
+        <div class="border-t border-ink"></div>
+      </div>
+    </div>
+  </section>
+</Base>

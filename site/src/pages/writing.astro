@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'
+import PageTitle from '../components/PageTitle.astro'
+import ArticleList from '../components/ArticleList.astro'
+import { WRITING_INTRO } from '../data/me'
+---
+<Base title="Writing & Publications" description={WRITING_INTRO}>
+  <PageTitle n="04" title="Writing" label="Writing & Publications" intro={WRITING_INTRO} />
+  <section class="bg-paper pb-24"><div class="wrap"><ArticleList /></div></section>
+</Base>

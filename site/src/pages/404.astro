@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'
+import PageTitle from '../components/PageTitle.astro'
+import Btn from '../components/Btn.astro'
+---
+<Base title="Not found">
+  <PageTitle n="404" title="Missing" intro="This page does not exist." dark />
+  <section class="bg-ink pb-24 text-paper"><div class="wrap"><Btn href="/">Back home</Btn></div></section>
+</Base>

@@ -1,0 +1,16 @@
+---
+import SectionHead from '../SectionHead.astro'
+import WorkList from '../WorkList.astro'
+import Arrow from '../Arrow.astro'
+---
+<section id="work" data-sec="01" data-label="Work" class="screen bg-paper py-20 md:py-24">
+  <div class="wrap">
+    <SectionHead n="01" title="Selected Work" />
+    <div class="mt-10 mb-12 flex items-end justify-between">
+      <h2 class="font-display text-4xl tracking-tight md:text-6xl">Selected work</h2>
+      <a href="/work" class="group label hidden items-center gap-3 md:flex">All projects <Arrow /></a>
+    </div>
+    <WorkList limit={2} />
+    <div class="border-t border-ink pt-8"><a href="/work" class="group label inline-flex items-center gap-3">All projects <Arrow /></a></div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import SectionHead from '../SectionHead.astro'
+import Arrow from '../Arrow.astro'
+import { ME } from '../../data/me'
+// `bare`: used on /contact, where PageTitle already shows the section number header.
+const { bare = false } = Astro.props
+const short = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '')
+const rows = [
+  ['Email', ME.email, `mailto:${ME.email}`],
+  ['LinkedIn', short(ME.linkedin), ME.linkedin],
+  ['GitHub', short(ME.github), ME.github],
+  ['Resume', 'Download PDF', ME.resume],
+]
+---
+<section id="contact" data-sec="05" data-label="Contact" class={`screen bg-ink text-paper ${bare ? 'pb-20 pt-0 md:pb-24' : 'py-20 md:py-24'}`}>
+  <div class="wrap">
+    {!bare && <SectionHead n="05" title="Contact" dark />}
+    <h2 class="mt-10 max-w-[14ch] font-display text-5xl font-medium leading-[1.02] tracking-[-0.03em] md:text-8xl">Let's build something useful<span class="text-signal">.</span></h2>
+    <p class="mt-6 max-w-md text-paper/70">Open to internships, collaborations and conversations about AI and security.</p>
+    <ul class="mt-16">
+      {rows.map(([k, v, href]) => (
+        <li class="border-t border-graphite">
+          <a href={href} {...(k === 'Resume' ? { download: true } : k === 'Email' ? {} : { target: '_blank', rel: 'noreferrer' })} class="group grid12 items-center py-6 transition-colors duration-200 hover:text-signal">
+            <span class="label col-span-1 text-steel md:col-span-3">{k}</span>
+            <span class="col-span-3 break-all text-right font-display text-xl tracking-tight md:col-span-8 md:text-left md:text-3xl">{v}</span>
+            <span class="hidden justify-self-end md:col-span-1 md:block"><Arrow /></span>
+          </a>
+        </li>
+      ))}
+      <li class="border-t border-graphite"></li>
+    </ul>
+  </div>
+</section>

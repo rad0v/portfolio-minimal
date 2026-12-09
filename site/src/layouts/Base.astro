@@ -1,0 +1,52 @@
+---
+import '../styles/global.css'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import ScrollProgress from '../components/ScrollProgress.astro'
+import SectionCounter from '../components/SectionCounter.astro'
+import { ME } from '../data/me'
+
+interface Props { title?: string; description?: string; home?: boolean }
+const DEFAULT_DESC = 'Portfolio of a B.Tech IT student exploring artificial intelligence, security and meaningful software.'
+const { title, description = DEFAULT_DESC, home = false } = Astro.props
+const fullTitle = title ? `${title} — ${ME.name}` : `${ME.name} — Portfolio`
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const og = new URL('/og.png', Astro.site)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  </head>
+  <body>
+    <a href="#main" class="label sr-only z-[60] bg-signal p-3 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+    <Nav />
+    <ScrollProgress />
+    {home && <SectionCounter />}
+    <main id="main" tabindex="-1" class="page-in outline-none" {...(home ? { 'data-home': '' } : {})}>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site'
+    </script>
+  </body>
+</html>

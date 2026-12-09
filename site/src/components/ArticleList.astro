@@ -1,0 +1,34 @@
+---
+import Reveal from './Reveal.astro'
+import Arrow from './Arrow.astro'
+import { getArticles } from '../lib/medium'
+import { MEDIUM_URL } from '../data/me'
+const { limit } = Astro.props
+const articles = (await getArticles()).slice(0, limit)
+---
+<div>
+  {articles.map((a) => (
+    <Reveal>
+      <a href={a.url} target="_blank" rel="noreferrer" class="group grid12 items-baseline border-t border-ink py-6 md:py-8">
+        <div class="label col-span-4 flex gap-4 text-steel md:col-span-2 md:flex-col md:gap-2">
+          <time datetime={a.date}>{a.date.replace(/-/g, '.')}</time>
+          <span class="flex items-center gap-2"><span class="size-1 rounded-full bg-signal"></span>{a.category}</span>
+        </div>
+        <div class="col-span-4 mt-3 md:col-span-9 md:mt-0">
+          <h3 class="font-display text-2xl tracking-tight transition-colors duration-200 group-hover:text-steel md:text-3xl">{a.title}</h3>
+          {a.description && <p class="mt-2 max-w-xl text-sm text-graphite">{a.description}</p>}
+        </div>
+        <span class="hidden justify-self-end md:col-span-1 md:block"><Arrow class="-rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+      </a>
+    </Reveal>
+  ))}
+  <div class="grid12 items-baseline border-t border-dashed border-steel py-6 md:py-8" aria-hidden="true">
+    <span class="label col-span-4 text-steel md:col-span-2">----.--</span>
+    <span class="label col-span-4 mt-2 text-steel md:col-span-9 md:mt-0">Next article — coming soon</span>
+  </div>
+  <div class="border-t border-ink pt-6">
+    <a href={MEDIUM_URL} target="_blank" rel="noreferrer" class="group label inline-flex items-center gap-3 transition-colors duration-200 hover:text-steel">
+      Read all articles on Medium <Arrow class="-rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </a>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+---
+import SectionHead from '../SectionHead.astro'
+import ArticleList from '../ArticleList.astro'
+import { WRITING_INTRO } from '../../data/me'
+---
+<section id="writing" data-sec="04" data-label="Writing" class="screen bg-paper py-20 md:py-24">
+  <div class="wrap">
+    <SectionHead n="04" title="Writing & Publications" />
+    <div class="grid12 mt-10 mb-12 items-end gap-y-4">
+      <h2 class="col-span-4 font-display text-4xl tracking-tight md:col-span-8 md:text-6xl">Writing &amp; Publications</h2>
+      <p class="col-span-4 max-w-xs text-graphite md:col-span-4">{WRITING_INTRO}</p>
+    </div>
+    <ArticleList limit={3} />
+  </div>
+</section>

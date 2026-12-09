@@ -1,0 +1,35 @@
+---
+import Signal from './Signal.astro'
+import { ME, NAV_LINKS } from '../data/me'
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const isActive = (to: string) => path !== '/' && (path === to || path.startsWith(to + '/'))
+---
+<header class="sticky top-0 z-50 bg-ink text-paper">
+  <div class="wrap flex h-16 items-center justify-between border-b border-graphite">
+    <a href="/" class="flex items-center gap-3" aria-label="Home">
+      <span class="font-display text-lg font-semibold tracking-tight">{ME.monogram}</span>
+      <Signal />
+    </a>
+    <nav aria-label="Primary" class="hidden items-center gap-10 md:flex">
+      {NAV_LINKS.map((l) => (
+        <a href={`/#${l.id}`} data-nav={l.id} aria-current={isActive(l.to) ? 'true' : undefined} class="label group flex items-center gap-2 text-steel transition-colors duration-200 hover:text-paper aria-[current=true]:text-paper">
+          <span class="size-1.5 rounded-full bg-transparent transition-colors duration-200 group-aria-[current=true]:bg-signal"></span>
+          {l.label}
+        </a>
+      ))}
+    </nav>
+    <button class="label md:hidden" id="menu-btn" aria-expanded="false" aria-controls="mnav" type="button">Menu</button>
+  </div>
+  <nav id="mnav" aria-label="Mobile" hidden class="page-in absolute inset-x-0 top-16 h-[calc(100dvh-4rem)] bg-ink md:hidden">
+    <ul class="wrap pt-6">
+      {NAV_LINKS.map((l) => (
+        <li class="border-b border-graphite">
+          <a href={`/#${l.id}`} data-nav={l.id} aria-current={isActive(l.to) ? 'true' : undefined} class="group flex items-baseline justify-between py-5 font-display text-4xl tracking-tight">
+            <span class="text-paper/90 group-aria-[current=true]:text-paper">{l.label}</span>
+            <span class="dot-label text-signal">{l.n}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

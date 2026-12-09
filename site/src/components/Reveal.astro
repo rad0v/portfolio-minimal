@@ -1,0 +1,5 @@
+---
+interface Props { class?: string; delay?: number }
+const { class: cls = '', delay = 0 } = Astro.props
+---
+<div class={`reveal ${cls}`} style={`transition-delay:${delay}ms`}><slot /></div>

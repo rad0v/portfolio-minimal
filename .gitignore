@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.cache/
+.eslintcache
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local files
+.claude/
+
+# Private: personal resumes (the original SDE resume contains a phone number).
+# Only site/public/resume.pdf (the phone-free master) is published.
+resume/
+
+# Not part of the deployed site: Figma Make design reference
+design-inspo/
+
+# Unused alternate favicon set (the site uses site/public/favicon.*)
+favicons/

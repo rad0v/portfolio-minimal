@@ -1,0 +1,14 @@
+---
+import SectionHead from './SectionHead.astro'
+interface Props { n: string; title: string; label?: string; intro: string; dark?: boolean }
+const { n, title, label, intro, dark = false } = Astro.props
+---
+<section class={`${dark ? 'bg-ink text-paper' : 'bg-paper'} pb-16 pt-12 md:pb-24 md:pt-20`}>
+  <div class="wrap page-in">
+    <SectionHead n={n} title={label ?? title} dark={dark} />
+    <div class="grid12 mt-10">
+      <h1 class="col-span-4 font-display text-6xl font-medium tracking-[-0.03em] md:col-span-8 md:text-[120px] md:leading-none">{title}<span class="text-signal">.</span></h1>
+      <p class={`col-span-4 mt-8 max-w-sm self-end md:col-span-4 md:mt-0 ${dark ? 'text-paper/70' : 'text-graphite'}`}>{intro}</p>
+    </div>
+  </div>
+</section>

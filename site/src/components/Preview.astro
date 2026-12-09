@@ -1,0 +1,51 @@
+---
+interface Props { kind: 'match' | 'tool' | 'future'; label: string; image?: string; alt?: string }
+const { kind, label, image, alt = '' } = Astro.props
+---
+<div class="relative aspect-[4/3] overflow-hidden bg-graphite md:aspect-[16/11]">
+  {image ? (
+    <>
+      <img src={image} alt={alt} width="1440" height="990" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.04]" />
+      <span class="label absolute bottom-0 left-0 bg-ink px-4 py-2 text-[10px] text-steel">{label}</span>
+    </>
+  ) : (
+  <>
+  <div class="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-[1.04]" style="background-image: radial-gradient(#858585 1px, transparent 1px); background-size: 16px 16px; opacity: 0.35"></div>
+  <div class="absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+    <div class="w-[68%] border border-steel/60 bg-ink p-4">
+      <div class="mb-4 flex items-center gap-1.5">
+        <span class="size-1.5 rounded-full bg-signal"></span>
+        <span class="size-1.5 rounded-full bg-steel"></span>
+        <span class="size-1.5 rounded-full bg-steel"></span>
+      </div>
+      {kind === 'match' && (
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+          <div class="space-y-2">{[0, 1, 2].map(() => <div class="h-2 bg-graphite" />)}</div>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M0 8h40M0 20h40M0 32h40" stroke="#858585" stroke-width="1" stroke-dasharray="2 3" />
+            <circle cx="20" cy="20" r="3" fill="#D71920" />
+          </svg>
+          <div class="space-y-2">{[0, 1, 2].map(() => <div class="h-2 bg-graphite" />)}</div>
+        </div>
+      )}
+      {kind === 'tool' && (
+        <div class="space-y-2">
+          {[70, 100, 55, 85].map((w, i) => (
+            <div class="flex items-center gap-2">
+              <span class={`size-1.5 ${i === 1 ? 'bg-signal' : 'bg-steel'}`}></span>
+              <div class="h-2 bg-graphite" style={`width:${w}%`}></div>
+            </div>
+          ))}
+        </div>
+      )}
+      {kind === 'future' && (
+        <div class="grid grid-cols-8 gap-1.5">
+          {Array.from({ length: 32 }).map((_, i) => <span class={`aspect-square rounded-full ${i === 13 ? 'bg-signal' : 'bg-graphite'}`}></span>)}
+        </div>
+      )}
+    </div>
+  </div>
+  <span class="label absolute bottom-3 left-4 text-[10px] text-steel">{label}</span>
+  </>
+  )}
+</div>

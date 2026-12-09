@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Solving Room “The Concierge Knows Too Much” (TryHackMe)",
+    "description": "This is a very easy room which involves Prompt Injection and LLM Security. I will be further attaching screenshots of how I completed this…",
+    "date": "2026-08",
+    "category": "AI Security",
+    "url": "https://rad0v.medium.com/solving-room-the-concierge-knows-too-much-tryhackme-02c496054b87"
+  },
+  {
+    "title": "Solving “Penetration Testing Frameworks” (TryHackMe)",
+    "description": "Learn about the essential tools for passive reconnaissance, such as whois, nslookup, and dig.",
+    "date": "2026-05",
+    "category": "CTF / Writeup",
+    "url": "https://rad0v.medium.com/solving-penetration-testing-frameworks-tryhackme-099e1730613a"
+  },
+  {
+    "title": "Solving “Cyber Kill Chain” (TryHackMe)",
+    "description": "The Cyber Kill Chain room is a beginner-friendly SOC Level 1 room that explains how attackers perform cyber intrusions step-by-step using…",
+    "date": "2026-05",
+    "category": "CTF / Writeup",
+    "url": "https://rad0v.medium.com/solving-cyber-kill-chain-tryhackme-a26d1d5eb6b3"
+  },
+  {
+    "title": "Solving “Dive Into Pentesting” TryHackMe",
+    "description": "Penetration testing is a proactive security practice that helps organisations uncover weaknesses in their systems, applications, and…",
+    "date": "2026-05",
+    "category": "CTF / Writeup",
+    "url": "https://rad0v.medium.com/solving-dive-into-pentesting-tryhackme-6ec0bd77da0a"
+  },
+  {
+    "title": "Solving “Guided Pentest: Infrastructure” (TryHackMe)",
+    "description": "I’ll be covering the answers and walkthrough for this room. So buckle up and let’s dive in.",
+    "date": "2026-05",
+    "category": "CTF / Writeup",
+    "url": "https://rad0v.medium.com/solving-guided-pentest-infrastructure-tryhackme-4666bef4205f"
+  },
+  {
+    "title": "Solving Room “Guided Pentest: Web” (TryHackMe)",
+    "description": "In this walkthrough, I’ll be solving the Guided Pentest: Web room from TryHackMe. This room simulates a practical web application…",
+    "date": "2026-05",
+    "category": "CTF / Writeup",
+    "url": "https://rad0v.medium.com/solving-room-guided-pentest-web-tryhackme-c916de38e0ce"
+  }
+]

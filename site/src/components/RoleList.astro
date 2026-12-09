@@ -1,0 +1,33 @@
+---
+import Reveal from './Reveal.astro'
+import { EXPERIENCE } from '../data/experience'
+const { limit } = Astro.props
+---
+<div>
+  {EXPERIENCE.slice(0, limit).map((r) => (
+    <Reveal>
+      <article class="grid12 border-t border-ink py-8 md:py-10">
+        <div class="label col-span-4 flex items-center gap-2 text-steel md:col-span-3 md:items-start">
+          {r.current && <span class="mt-0 size-1.5 rounded-full bg-signal pulse-dot md:mt-1" aria-label="Current role"></span>}
+          <span>{r.start} — {r.end}</span>
+        </div>
+        <div class="col-span-4 mt-3 md:col-span-9 md:mt-0">
+          <h3 class="font-display text-2xl tracking-tight md:text-3xl">{r.role}</h3>
+          <p class="label mt-2 text-steel">{r.company}{r.location ? ` · ${r.location}` : ''}</p>
+          <p class="mt-5 max-w-xl text-graphite">{r.summary}</p>
+          {r.highlights.length > 0 && (
+            <ul class="mt-5 max-w-xl space-y-2 text-sm">
+              {r.highlights.map((h) => <li class="flex gap-3"><span class="mt-2 size-1 shrink-0 bg-ink"></span>{h}</li>)}
+            </ul>
+          )}
+          {r.tech && r.tech.length > 0 && (
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {r.tech.map((t) => <li class="label border border-ink px-3 py-1.5">{t}</li>)}
+            </ul>
+          )}
+        </div>
+      </article>
+    </Reveal>
+  ))}
+  <div class="border-t border-ink"></div>
+</div>

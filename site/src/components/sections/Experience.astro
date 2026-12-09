@@ -1,0 +1,16 @@
+---
+import SectionHead from '../SectionHead.astro'
+import RoleList from '../RoleList.astro'
+import Arrow from '../Arrow.astro'
+---
+<section id="experience" data-sec="03" data-label="Experience" class="screen bg-paper py-20 md:py-24">
+  <div class="wrap">
+    <SectionHead n="03" title="Experience" />
+    <div class="mt-10 mb-12 flex items-end justify-between">
+      <h2 class="font-display text-4xl tracking-tight md:text-6xl">Experience</h2>
+      <a href="/experience" class="group label hidden items-center gap-3 md:flex">Full history <Arrow /></a>
+    </div>
+    <RoleList limit={2} />
+    <a href="/experience" class="group label mt-8 inline-flex items-center gap-3 md:hidden">Full history <Arrow /></a>
+  </div>
+</section>

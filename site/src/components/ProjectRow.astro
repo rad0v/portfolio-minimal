@@ -1,0 +1,27 @@
+---
+import Reveal from './Reveal.astro'
+import Preview from './Preview.astro'
+import Arrow from './Arrow.astro'
+import type { Project } from '../data/projects'
+interface Props { p: Project; i: number }
+const { p, i } = Astro.props
+const flip = i % 2 === 1
+---
+<Reveal>
+  <a href={`/work/${p.slug}`} class="group grid12 border-t border-ink py-8 md:py-12">
+    <div class={`col-span-4 md:col-span-7 ${flip ? 'md:order-2 md:col-start-6' : ''}`}>
+      <Preview kind={p.kind} image={p.image} alt={`Screenshot of ${p.title}`} label={p.image ? `Live site — ${p.title}` : `Interface preview — ${p.title}`} />
+    </div>
+    <div class={`col-span-4 mt-6 flex flex-col justify-between md:col-span-5 md:mt-0 ${flip ? 'md:order-1 md:col-start-1 md:pr-8' : 'md:pl-8'}`}>
+      <div class="label flex justify-between text-steel">
+        <span><span class="text-signal">{p.index}</span> / {p.category}</span>
+        <span>{p.year}</span>
+      </div>
+      <div class="mt-8 md:mt-0">
+        <h3 class="font-display text-4xl font-medium tracking-tight md:text-5xl">{p.title}</h3>
+        <p class="mt-4 max-w-sm text-graphite">{p.summary}</p>
+      </div>
+      <span class="label mt-8 flex items-center gap-3 md:mt-0">View project <Arrow /></span>
+    </div>
+  </a>
+</Reveal>

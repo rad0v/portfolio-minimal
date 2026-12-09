@@ -1,0 +1,10 @@
+---
+import Signal from './Signal.astro'
+import { ME } from '../data/me'
+---
+<footer class="bg-ink text-steel">
+  <div class="wrap flex flex-col gap-3 py-8 md:flex-row md:justify-between">
+    <span class="label">© {new Date().getFullYear()} {ME.name}</span>
+    <span class="label flex items-center gap-2"><Signal /> B.Tech IT · Built with care</span>
+  </div>
+</footer>

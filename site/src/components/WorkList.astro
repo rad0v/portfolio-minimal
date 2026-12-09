@@ -1,0 +1,6 @@
+---
+import ProjectRow from './ProjectRow.astro'
+import { PROJECTS } from '../data/projects'
+const { limit } = Astro.props
+---
+<div>{PROJECTS.slice(0, limit).map((p, i) => <ProjectRow p={p} i={i} />)}</div>
